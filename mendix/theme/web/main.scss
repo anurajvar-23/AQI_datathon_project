@@ -1,3 +1,1094 @@
 @import "custom-variables";
 @import "theme-dark";
 @import "theme-neutral";
+
+// ---------------------------------------------------------------
+// AQI Warning – brand: navy #132A3E, teal #2F6F8F
+// ---------------------------------------------------------------
+$aqi-navy: #132a3e;
+$aqi-teal: #2f6f8f;
+
+// Soft blue-to-white page background
+.layout-atlas .region-content,
+.layout-atlas .mx-scrollcontainer-wrapper {
+  background: linear-gradient(180deg, #e3eef6 0%, #f4f8fb 45%, #ffffff 100%);
+  background-attachment: fixed;
+}
+
+// App title in the sidebar (Atlas_Core snippet is read-only)
+.sidebar-brand-name {
+  font-size: 0 !important;
+}
+
+.sidebar-brand-name::after {
+  content: "AQI Warning";
+  font-size: 1.25rem;
+}
+
+// Hide the Feedback widget and the language selector
+.layout-atlas .region-topbar .mx-name-feedback1,
+.layout-atlas .region-topbar .mx-name-dataView1,
+.mx-name-feedback1 {
+  display: none !important;
+}
+
+// ---------------------------------------------------------------
+// Home
+// ---------------------------------------------------------------
+.aqi-hero {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  padding: 56px 32px !important;
+  border-radius: 20px;
+  background: linear-gradient(135deg, $aqi-navy 0%, $aqi-teal 100%);
+  box-shadow: 0 12px 32px rgba(19, 42, 62, 0.25);
+
+  h1,
+  .h1 {
+    font-size: 3.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.aqi-hero-button.btn {
+  padding: 14px 36px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background: #fff;
+  border-color: #fff;
+  color: $aqi-navy;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &:hover,
+  &:focus {
+    background: #e3eef6;
+    border-color: #e3eef6;
+    color: $aqi-navy;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.aqi-hero.aqi-hero-compact {
+  padding: 28px 32px !important;
+
+  h1,
+  .h1 {
+    font-size: 2.5rem;
+  }
+}
+
+.aqi-feature-card {
+  height: 100%;
+  cursor: pointer;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(19, 42, 62, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(19, 42, 62, 0.18);
+  }
+}
+
+.aqi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(47, 111, 143, 0.12);
+  color: $aqi-teal;
+  font-size: 22px;
+}
+
+// ---------------------------------------------------------------
+// Predict page
+// ---------------------------------------------------------------
+.aqi-card {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(19, 42, 62, 0.12);
+
+  .form-control {
+    font-size: 1.125rem;
+    padding: 12px 14px;
+    height: auto;
+    border-radius: 10px;
+  }
+}
+
+.aqi-predict-btn.btn {
+  padding: 14px 20px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  border-radius: 10px;
+  background: $aqi-teal;
+  border-color: $aqi-teal;
+  color: #fff;
+
+  &:hover,
+  &:focus {
+    background: $aqi-navy;
+    border-color: $aqi-navy;
+  }
+}
+
+.aqi-advice-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.aqi-advice-col p {
+  margin: 0 0 4px;
+}
+
+@media (max-width: 767px) {
+  .aqi-advice-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aqi-page-card.aqi-page-xwide {
+  max-width: 950px;
+}
+
+.aqi-history-grid {
+  font-size: 0.875rem;
+
+  .td,
+  .th {
+    padding: 4px 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .column-header {
+    white-space: normal;
+  }
+}
+
+.aqi-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.aqi-badge-red {
+  background: #c62828;
+}
+
+.aqi-badge-green {
+  background: #2e7d32;
+}
+
+.aqi-history-actions {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  padding-top: 8px;
+  z-index: 1;
+}
+
+.aqi-card.aqi-card {
+  min-width: 0;
+}
+
+// History page: large, readable from a distance
+.aqi-page-card.aqi-page-hist {
+  max-width: 1100px;
+  padding: 16px 24px;
+  margin: 16px auto;
+  max-height: calc(100vh - 32px);
+
+  h2,
+  .h2 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .aqi-history-grid {
+    font-size: 16px;
+
+    .th,
+    .column-header,
+    .column-caption {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .th {
+      padding: 6px 10px;
+    }
+
+    .td {
+      padding: 6px 10px;
+      font-size: 16px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+    }
+
+    .td *,
+    .td span,
+    .td p {
+      font-size: 16px;
+    }
+
+    .aqi-badge {
+      font-size: 14px;
+      padding: 3px 12px;
+    }
+
+    .paging-status,
+    .paging-status span {
+      font-size: 16px;
+    }
+
+    .pagination-bar .btn,
+    .pagination-bar button,
+    .pagination-bar svg {
+      font-size: 16px;
+      min-width: 36px;
+      min-height: 36px;
+    }
+
+    .pagination-bar svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .aqi-history-actions {
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 12px;
+
+    .btn {
+      height: 42px;
+      min-width: 130px;
+      padding: 0 20px;
+      font-size: 15px;
+      line-height: 1;
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 1140px) {
+  .aqi-page-card.aqi-page-hist {
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+// Predict page: about 15% larger
+.aqi-page-card.aqi-page-predict {
+  max-width: 710px;
+  padding: 23px 28px;
+  margin: 20px auto;
+  max-height: calc(100vh - 40px);
+
+  .aqi-card {
+    gap: 12px !important;
+  }
+
+  h2,
+  .h2 {
+    font-size: 1.61rem;
+  }
+
+  p {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+  }
+
+  .aqi-note {
+    font-size: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 9px;
+  }
+
+  label,
+  .control-label {
+    font-size: 1.15rem;
+  }
+
+  .form-control,
+  .aqi-card .form-control {
+    height: 41px;
+    padding: 7px 12px;
+    font-size: 1.15rem;
+  }
+
+  .btn,
+  .aqi-predict-btn.btn,
+  .btn-primary {
+    padding: 9px 18px;
+    font-size: 1.15rem;
+  }
+
+  .btn.mx-name-backButton {
+    padding: 7px 18px;
+    font-size: 1rem;
+  }
+
+  .aqi-result-text {
+    font-size: 1.44rem;
+  }
+
+  .aqi-result-icon {
+    font-size: 2rem;
+  }
+}
+
+.aqi-sample-group {
+  margin-top: 16px;
+  flex-wrap: nowrap;
+
+  .btn {
+    flex: 0 0 auto;
+    width: auto;
+    padding: 4px 12px;
+    font-size: 0.8125rem;
+  }
+}
+
+.aqi-level-group .btn {
+  flex: 1 1 0;
+}
+
+.aqi-level-group .btn.aqi-level-on {
+  background: $aqi-teal;
+  border-color: $aqi-teal;
+  color: #fff;
+  font-weight: 700;
+}
+
+.aqi-result-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.aqi-result-icon {
+  font-size: 1.75rem;
+}
+
+.mx-name-safeIcon {
+  color: var(--brand-success-700);
+}
+
+.mx-name-warnIcon {
+  color: var(--brand-danger-700);
+}
+
+// ---------------------------------------------------------------
+// Home v2 – every rule is scoped under .home-v2 (Home_Web only)
+// ---------------------------------------------------------------
+.home-v2 {
+  padding: 0 !important;
+  max-width: none !important;
+
+  > .row {
+    margin: 0 !important;
+  }
+
+  .hv2-hero-row > .col {
+    padding: 0 !important;
+  }
+
+  .hv2-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    padding: 40px 24px 110px;
+    background: transparent;
+
+    > * {
+      position: relative;
+      z-index: 1;
+      animation: hv2-fade 0.9s ease both;
+    }
+  }
+
+  .hv2-pill {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 16px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #dff1fa;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+  }
+
+  .hv2-title {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .hv2-sub {
+    margin: 0;
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .hv2-btn.btn {
+    margin-top: 6px;
+    padding: 16px 44px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-radius: 999px;
+    background: #fff;
+    border-color: #fff;
+    color: #132a3e;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover,
+    &:focus {
+      background: #fff;
+      color: #132a3e;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18), 0 0 36px rgba(140, 215, 245, 0.85);
+    }
+  }
+
+  .hv2-stats {
+    display: flex;
+    justify-content: center;
+    gap: 56px;
+    margin-top: 6px;
+  }
+
+  .hv2-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .hv2-stat-value {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hv2-stat-label {
+      margin: 0;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+  }
+
+  .hv2-strip {
+    display: flex;
+    width: 100%;
+    max-width: 760px;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .hv2-seg {
+    flex: 1 1 0;
+    text-align: center;
+
+    &::before {
+      content: "";
+      display: block;
+      height: 6px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+      background: var(--seg);
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  .hv2-seg-good { --seg: #00b050; }
+  .hv2-seg-sat { --seg: #92d050; }
+  .hv2-seg-mod { --seg: #ffd23f; }
+  .hv2-seg-poor { --seg: #ff9f1c; }
+  .hv2-seg-vpoor { --seg: #e63946; }
+  .hv2-seg-severe { --seg: #8b1e3f; }
+
+  .hv2-cards-row {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: -78px auto 0 !important;
+    padding: 0 16px;
+    animation: hv2-fade 1.1s ease 0.2s both;
+
+    > .col {
+      display: flex;
+    }
+  }
+
+  .hv2-card {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.35);
+    }
+
+    h4 {
+      margin: 0;
+      color: #132a3e;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #5b6b79;
+    }
+  }
+
+  .hv2-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(47, 111, 143, 0.12);
+    color: #2f6f8f;
+    font-size: 20px;
+  }
+}
+
+// Home only: one navy-to-teal gradient fills the whole page.
+// It is painted on a single element; the inner wrapper stays transparent,
+// otherwise two stacked gradients leave a visible seam.
+@property --g1 { syntax: "<color>"; inherits: false; initial-value: #0c1f33; }
+@property --g2 { syntax: "<color>"; inherits: false; initial-value: #132a3e; }
+@property --g3 { syntax: "<color>"; inherits: false; initial-value: #2f6f8f; }
+
+// The gradient is painted on the whole layout (behind the sidebar too);
+// the sidebar and content regions are transparent.
+.layout-atlas:has(.home-v2),
+.layout-atlas:has(.aqi-page-card) {
+  background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 40%, var(--g3) 100%) no-repeat scroll 0 0 / 100% 100%;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  transition: --g1 0.9s ease, --g2 0.9s ease, --g3 0.9s ease;
+
+  .region-content,
+  .mx-scrollcontainer-wrapper,
+  .mx-scrollcontainer-wrapper > .mx-scrollcontainer-center {
+    background: transparent !important;
+  }
+}
+
+// Result themes, switched by dynamic classes on the page grid
+.layout-atlas:has(.aqi-theme-warn) { --g1: #3b0a0a; --g2: #7f1d1d; --g3: #b91c1c; }
+.layout-atlas:has(.aqi-theme-safe) { --g1: #052e1a; --g2: #14532d; --g3: #15803d; }
+.layout-atlas:has(.aqi-band-good) { --g1: #064e2b; --g2: #15803d; --g3: #22c55e; }
+.layout-atlas:has(.aqi-band-satisfactory) { --g1: #2f5d14; --g2: #65a30d; --g3: #a3d977; }
+.layout-atlas:has(.aqi-band-moderate) { --g1: #7a5c00; --g2: #ca8a04; --g3: #facc15; }
+.layout-atlas:has(.aqi-band-poor) { --g1: #7c2d05; --g2: #c2410c; --g3: #fb923c; }
+.layout-atlas:has(.aqi-band-verypoor) { --g1: #4c0a0a; --g2: #991b1b; --g3: #ef4444; }
+.layout-atlas:has(.aqi-band-severe) { --g1: #2a0610; --g2: #5b0f27; --g3: #8b1e3f; }
+
+.layout-atlas .mx-scrollcontainer-wrapper:has(.home-v2),
+.layout-atlas .mx-scrollcontainer-wrapper:has(.aqi-page-card) {
+  background: transparent;
+}
+
+// Inner pages: content sits in one solid white rounded card
+.aqi-page-card {
+  background: #fff;
+  color: #132a3e;
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin: 24px auto;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  &.aqi-page-wide {
+    max-width: 760px;
+  }
+
+  // avoid a card inside the card
+  .aqi-card {
+    max-width: none;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    gap: 10px !important;
+  }
+
+  [class*="gap-"] {
+    gap: 8px !important;
+  }
+
+  h2,
+  .h2 {
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  h3,
+  .h3 {
+    font-size: 1.15rem;
+    margin: 0;
+  }
+
+  h4,
+  .h4 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  p {
+    margin-bottom: 4px;
+  }
+
+  .form-group {
+    margin-bottom: 8px;
+  }
+
+  .form-control,
+  .aqi-card .form-control {
+    height: 36px;
+    padding: 6px 10px;
+    font-size: 1rem;
+  }
+
+  .aqi-predict-btn.btn,
+  .btn-primary {
+    padding: 8px 16px;
+    font-size: 1rem;
+  }
+
+  // Back buttons: small, neat, clean border
+  .btn.mx-name-backButton,
+  .btn.mx-name-historyBackButton,
+  .btn.mx-name-cityBackButton,
+  .btn.mx-name-aboutBackButton,
+  .btn.mx-name-healthBackButton {
+    width: auto !important;
+    align-self: flex-start;
+    padding: 6px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 8px;
+    background: #fff;
+    color: #132a3e;
+    border: 1px solid #b8c4ce;
+    box-shadow: none;
+
+    &:hover,
+    &:focus {
+      background: #f1f5f8;
+      border-color: #2f6f8f;
+      color: #132a3e;
+    }
+  }
+
+  // City dashboard: thinner bars
+  .aqi-bar-row {
+    gap: 10px;
+  }
+
+  .aqi-bar-label {
+    flex-basis: 96px;
+    font-size: 0.875rem;
+  }
+
+  .aqi-bar {
+    min-height: 18px;
+    padding: 0 8px;
+    border-radius: 6px;
+
+    p {
+      font-size: 0.75rem;
+      line-height: 18px;
+    }
+  }
+
+  .aqi-bar-track {
+    border-radius: 6px;
+  }
+}
+
+// Fix clipped heading letters and button borders: the card scrolls
+// (overflow-y: auto clips on x as well) and the grid row's negative
+// margins reach outside it. Neutralise the row margins and add a little
+// inner room for headings and buttons.
+.aqi-page-card {
+  > .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  > .row > .col {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  h1, h2, h3, h4,
+  .h1, .h2, .h3, .h4,
+  .mx-text {
+    padding-left: 4px;
+    overflow: visible;
+    letter-spacing: normal;
+  }
+
+  .btn {
+    overflow: visible;
+    margin-left: 2px;
+  }
+
+  .btn.mx-name-backButton,
+  .btn.mx-name-historyBackButton,
+  .btn.mx-name-cityBackButton,
+  .btn.mx-name-aboutBackButton,
+  .btn.mx-name-healthBackButton {
+    padding-left: 18px;
+  }
+}
+
+// Centre the card horizontally and vertically on these pages
+.layout-atlas .region-content:has(.aqi-page-card) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.layout-atlas .mx-scrollcontainer-wrapper:has(.aqi-page-card) {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 767px) {
+  .aqi-page-card {
+    max-width: none !important;
+    margin: 12px 0;
+    border-radius: 12px;
+  }
+}
+
+@keyframes hv2-fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hv2-drift-a {
+  from { transform: translate(0, 0); }
+  to { transform: translate(160px, 80px); }
+}
+
+@keyframes hv2-drift-b {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-180px, -70px); }
+}
+
+@media (max-width: 767px) {
+  .home-v2 .hv2-title { font-size: 2.5rem; }
+  .home-v2 .hv2-stats { gap: 24px; }
+  .home-v2 .hv2-cards-row > .col { margin-bottom: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-v2 .hv2-hero::before,
+  .home-v2 .hv2-hero::after,
+  .home-v2 .hv2-hero > *,
+  .home-v2 .hv2-cards-row { animation: none; }
+}
+
+// ---------------------------------------------------------------
+// Home: Poppins, gradient title, fit-to-screen, sidebar
+// Offline font: put the Poppins .woff2 files in theme/web/fonts/
+// (Poppins-Light, Poppins-Regular, Poppins-Medium, Poppins-ExtraBold).
+// Until then the installed Poppins or a system sans-serif is used.
+// ---------------------------------------------------------------
+@font-face { font-family: "Poppins"; font-weight: 300; font-style: normal; font-display: swap;
+  src: local("Poppins Light"), local("Poppins-Light"), url("fonts/Poppins-Light.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Poppins"), local("Poppins-Regular"), url("fonts/Poppins-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 500; font-style: normal; font-display: swap;
+  src: local("Poppins Medium"), local("Poppins-Medium"), url("fonts/Poppins-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 800; font-style: normal; font-display: swap;
+  src: local("Poppins ExtraBold"), local("Poppins-ExtraBold"), url("fonts/Poppins-ExtraBold.woff2") format("woff2"); }
+
+$hv2-font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+.home-v2 {
+  font-family: $hv2-font;
+
+  h1, h2, h3, h4, p, .btn, .mx-text, span {
+    font-family: $hv2-font;
+  }
+}
+
+.home-v2 {
+  .hv2-hero {
+    padding: 3vh 24px 12vh;
+    gap: 1.2vh;
+  }
+
+  .hv2-title {
+    font-size: clamp(2.4rem, 8vh, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #ffffff 25%, #b9f0e6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+
+  .hv2-sub {
+    font-size: clamp(0.95rem, 2.4vh, 1.25rem);
+    font-weight: 300;
+    letter-spacing: 0.12em;
+  }
+
+  .hv2-btn.btn {
+    padding: 1.4vh 40px;
+    font-size: clamp(1rem, 2.4vh, 1.25rem);
+  }
+
+  .hv2-card {
+    padding: 16px 20px;
+
+    h4 {
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    p {
+      font-weight: 400;
+      font-size: 0.875rem;
+    }
+  }
+
+  .hv2-cards-row {
+    margin-top: -9vh !important;
+  }
+}
+
+.layout-atlas .region-content:has(.home-v2) {
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.layout-atlas .mx-scrollcontainer-wrapper:has(.home-v2) {
+  overflow: hidden;
+}
+
+// Home: everything about 15% larger, still fitting 1536x864
+.home-v2 {
+  .hv2-hero {
+    padding: 2.4vh 24px 12vh;
+    gap: 1vh;
+  }
+
+  .hv2-pill {
+    font-size: 0.935rem;
+    padding: 7px 18px;
+  }
+
+  .hv2-title {
+    font-size: clamp(2.75rem, 9.2vh, 5.2rem);
+  }
+
+  .hv2-sub {
+    font-size: clamp(1.1rem, 2.76vh, 1.44rem);
+  }
+
+  .hv2-btn.btn {
+    padding: 1.5vh 46px;
+    font-size: clamp(1.15rem, 2.76vh, 1.44rem);
+  }
+
+  .hv2-stats {
+    gap: 64px;
+    margin-top: 0;
+  }
+
+  .hv2-stat .hv2-stat-value {
+    font-size: 2rem;
+  }
+
+  .hv2-stat .hv2-stat-label {
+    font-size: 1rem;
+  }
+
+  .hv2-strip {
+    max-width: 875px;
+    gap: 5px;
+  }
+
+  .hv2-seg::before {
+    height: 7px;
+    border-radius: 4px;
+  }
+
+  .hv2-seg p {
+    font-size: 0.86rem;
+  }
+
+  .hv2-cards-row {
+    max-width: min(1500px, 96%);
+    padding: 0 12px;
+  }
+
+  .hv2-card {
+    padding: 16px 23px;
+
+    h4 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  .hv2-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 23px;
+  }
+}
+
+// Fit 1536x864 (1920x1080 at 125%) without scrolling
+.layout-atlas:has(.aqi-page-card) .aqi-page-card {
+  margin: 8px auto;
+  max-height: calc(100vh - 16px);
+  padding: 14px 22px;
+}
+
+.layout-atlas:has(.aqi-page-card) .region-content {
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// ---------------------------------------------------------------
+// City dashboard (static bar chart, widths relative to 452)
+// ---------------------------------------------------------------
+.aqi-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aqi-bar-label {
+  flex: 0 0 110px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.aqi-bar-track {
+  flex: 1 1 auto;
+  background: #eef3f7;
+  border-radius: 8px;
+}
+
+.aqi-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 700;
+
+  p {
+    margin: 0;
+    color: #fff;
+  }
+}
+
+.aqi-bar-red {
+  background: #c62828;
+}
+
+.aqi-bar-amber {
+  background: #e08a00;
+}
+
+.aqi-bar-green {
+  background: #2e7d32;
+}
+
+$aqi-city-values: (452, 260, 241, 225, 218, 141, 115, 109, 105, 94);
+
+@each $v in $aqi-city-values {
+  .aqi-bar-w-#{$v} {
+    width: percentage($v / 452);
+  }
+}
+
+.aqi-note {
+  font-size: 0.875rem;
+  text-align: center;
+}

@@ -43,7 +43,7 @@
           <parameter key="2" value="Year.true.integer.attribute"/>
           <parameter key="3" value="AQI.true.real.attribute"/>
           <parameter key="4" value="AQI_7day_avg.true.real.attribute"/>
-          <parameter key="5" value="PM2.5.true.real.attribute"/>
+          <parameter key="5" value="PM25.true.real.attribute"/>
           <parameter key="6" value="PM10.true.real.attribute"/>
           <parameter key="7" value="NO2.true.real.attribute"/>
           <parameter key="8" value="CO.true.real.attribute"/>
@@ -219,7 +219,168 @@
       <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Random Forest" width="90" x="581" y="238">
         <list key="application_parameters"/>
       </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="103" name="Copy forecasts" width="90" x="715" y="340"/>
       <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Random Forest" width="90" x="743" y="157">
+        <parameter key="manually_set_positive_class" value="false"/>
+        <parameter key="main_criterion" value="first"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="classification_error" value="false"/>
+        <parameter key="kappa" value="false"/>
+        <parameter key="AUC (optimistic)" value="false"/>
+        <parameter key="AUC" value="true"/>
+        <parameter key="AUC (pessimistic)" value="false"/>
+        <parameter key="precision" value="true"/>
+        <parameter key="recall" value="true"/>
+        <parameter key="lift" value="false"/>
+        <parameter key="fallout" value="false"/>
+        <parameter key="f_measure" value="true"/>
+        <parameter key="false_positive" value="false"/>
+        <parameter key="false_negative" value="false"/>
+        <parameter key="true_positive" value="false"/>
+        <parameter key="true_negative" value="false"/>
+        <parameter key="sensitivity" value="false"/>
+        <parameter key="specificity" value="false"/>
+        <parameter key="youden" value="false"/>
+        <parameter key="positive_predictive_value" value="false"/>
+        <parameter key="negative_predictive_value" value="false"/>
+        <parameter key="psep" value="false"/>
+        <parameter key="skip_undefined_labels" value="true"/>
+        <parameter key="use_example_weights" value="true"/>
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="Fine today (AQI 200 or less)" width="90" x="849" y="340">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="AQI.le.200"/>
+        </list>
+        <parameter key="filters_logic_and" value="true"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="145" name="Copy fine days" width="90" x="983" y="340"/>
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="8 cities never seen" width="90" x="1117" y="640">
+        <parameter key="parameter_expression" value=""/>
+        <parameter key="condition_class" value="custom_filters"/>
+        <parameter key="invert_filter" value="false"/>
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="City.equals.Aizawl"/>
+          <parameter key="filters_entry_key" value="City.equals.Bhopal"/>
+          <parameter key="filters_entry_key" value="City.equals.Chandigarh"/>
+          <parameter key="filters_entry_key" value="City.equals.Coimbatore"/>
+          <parameter key="filters_entry_key" value="City.equals.Ernakulam"/>
+          <parameter key="filters_entry_key" value="City.equals.Guwahati"/>
+          <parameter key="filters_entry_key" value="City.equals.Kochi"/>
+          <parameter key="filters_entry_key" value="City.equals.Shillong"/>
+        </list>
+        <parameter key="filters_logic_and" value="false"/>
+        <parameter key="filters_check_metadata" value="true"/>
+      </operator>
+      <operator activated="true" class="create_threshold" compatibility="12.2.002" expanded="true" height="68" name="Level: Office, rings at 50%" width="90" x="1251" y="390">
+        <parameter key="threshold" value="0.5"/>
+        <parameter key="first_class" value="Yes"/>
+        <parameter key="second_class" value="No"/>
+      </operator>
+      <operator activated="true" class="apply_threshold" compatibility="12.2.002" expanded="true" height="82" name="Alarm: Office, rings at 50%" width="90" x="1385" y="340"/>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score: Office, rings at 50%" width="90" x="1519" y="340">
+        <parameter key="manually_set_positive_class" value="false"/>
+        <parameter key="main_criterion" value="first"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="classification_error" value="false"/>
+        <parameter key="kappa" value="false"/>
+        <parameter key="AUC (optimistic)" value="false"/>
+        <parameter key="AUC" value="true"/>
+        <parameter key="AUC (pessimistic)" value="false"/>
+        <parameter key="precision" value="true"/>
+        <parameter key="recall" value="true"/>
+        <parameter key="lift" value="false"/>
+        <parameter key="fallout" value="false"/>
+        <parameter key="f_measure" value="true"/>
+        <parameter key="false_positive" value="false"/>
+        <parameter key="false_negative" value="false"/>
+        <parameter key="true_positive" value="false"/>
+        <parameter key="true_negative" value="false"/>
+        <parameter key="sensitivity" value="false"/>
+        <parameter key="specificity" value="false"/>
+        <parameter key="youden" value="false"/>
+        <parameter key="positive_predictive_value" value="false"/>
+        <parameter key="negative_predictive_value" value="false"/>
+        <parameter key="psep" value="false"/>
+        <parameter key="skip_undefined_labels" value="true"/>
+        <parameter key="use_example_weights" value="true"/>
+      </operator>
+      <operator activated="true" class="create_threshold" compatibility="12.2.002" expanded="true" height="68" name="Level: School, rings at 25%" width="90" x="1251" y="490">
+        <parameter key="threshold" value="0.75"/>
+        <parameter key="first_class" value="Yes"/>
+        <parameter key="second_class" value="No"/>
+      </operator>
+      <operator activated="true" class="apply_threshold" compatibility="12.2.002" expanded="true" height="82" name="Alarm: School, rings at 25%" width="90" x="1385" y="440"/>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score: School, rings at 25%" width="90" x="1519" y="440">
+        <parameter key="manually_set_positive_class" value="false"/>
+        <parameter key="main_criterion" value="first"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="classification_error" value="false"/>
+        <parameter key="kappa" value="false"/>
+        <parameter key="AUC (optimistic)" value="false"/>
+        <parameter key="AUC" value="true"/>
+        <parameter key="AUC (pessimistic)" value="false"/>
+        <parameter key="precision" value="true"/>
+        <parameter key="recall" value="true"/>
+        <parameter key="lift" value="false"/>
+        <parameter key="fallout" value="false"/>
+        <parameter key="f_measure" value="true"/>
+        <parameter key="false_positive" value="false"/>
+        <parameter key="false_negative" value="false"/>
+        <parameter key="true_positive" value="false"/>
+        <parameter key="true_negative" value="false"/>
+        <parameter key="sensitivity" value="false"/>
+        <parameter key="specificity" value="false"/>
+        <parameter key="youden" value="false"/>
+        <parameter key="positive_predictive_value" value="false"/>
+        <parameter key="negative_predictive_value" value="false"/>
+        <parameter key="psep" value="false"/>
+        <parameter key="skip_undefined_labels" value="true"/>
+        <parameter key="use_example_weights" value="true"/>
+      </operator>
+      <operator activated="true" class="create_threshold" compatibility="12.2.002" expanded="true" height="68" name="Level: Asthma, rings at 9%" width="90" x="1251" y="590">
+        <parameter key="threshold" value="0.909091"/>
+        <parameter key="first_class" value="Yes"/>
+        <parameter key="second_class" value="No"/>
+      </operator>
+      <operator activated="true" class="apply_threshold" compatibility="12.2.002" expanded="true" height="82" name="Alarm: Asthma, rings at 9%" width="90" x="1385" y="540"/>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score: Asthma, rings at 9%" width="90" x="1519" y="540">
+        <parameter key="manually_set_positive_class" value="false"/>
+        <parameter key="main_criterion" value="first"/>
+        <parameter key="accuracy" value="true"/>
+        <parameter key="classification_error" value="false"/>
+        <parameter key="kappa" value="false"/>
+        <parameter key="AUC (optimistic)" value="false"/>
+        <parameter key="AUC" value="true"/>
+        <parameter key="AUC (pessimistic)" value="false"/>
+        <parameter key="precision" value="true"/>
+        <parameter key="recall" value="true"/>
+        <parameter key="lift" value="false"/>
+        <parameter key="fallout" value="false"/>
+        <parameter key="f_measure" value="true"/>
+        <parameter key="false_positive" value="false"/>
+        <parameter key="false_negative" value="false"/>
+        <parameter key="true_positive" value="false"/>
+        <parameter key="true_negative" value="false"/>
+        <parameter key="sensitivity" value="false"/>
+        <parameter key="specificity" value="false"/>
+        <parameter key="youden" value="false"/>
+        <parameter key="positive_predictive_value" value="false"/>
+        <parameter key="negative_predictive_value" value="false"/>
+        <parameter key="psep" value="false"/>
+        <parameter key="skip_undefined_labels" value="true"/>
+        <parameter key="use_example_weights" value="true"/>
+      </operator>
+      <operator activated="true" class="create_threshold" compatibility="12.2.002" expanded="true" height="68" name="Level: School in never-seen cities" width="90" x="1251" y="690">
+        <parameter key="threshold" value="0.75"/>
+        <parameter key="first_class" value="Yes"/>
+        <parameter key="second_class" value="No"/>
+      </operator>
+      <operator activated="true" class="apply_threshold" compatibility="12.2.002" expanded="true" height="82" name="Alarm: School in never-seen cities" width="90" x="1385" y="640"/>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score: School in never-seen cities" width="90" x="1519" y="640">
         <parameter key="manually_set_positive_class" value="false"/>
         <parameter key="main_criterion" value="first"/>
         <parameter key="accuracy" value="true"/>
@@ -268,13 +429,37 @@
       <connect from_op="Apply Decision Tree" from_port="labelled data" to_op="Score Decision Tree" to_port="labelled data"/>
       <connect from_op="Score Decision Tree" from_port="performance" to_port="result 2"/>
       <connect from_op="Random Forest" from_port="model" to_op="Apply Random Forest" to_port="model"/>
-      <connect from_op="Apply Random Forest" from_port="labelled data" to_op="Score Random Forest" to_port="labelled data"/>
+      <connect from_op="Apply Random Forest" from_port="labelled data" to_op="Copy forecasts" to_port="input"/>
+      <connect from_op="Copy forecasts" from_port="output 1" to_op="Score Random Forest" to_port="labelled data"/>
+      <connect from_op="Copy forecasts" from_port="output 2" to_op="Fine today (AQI 200 or less)" to_port="example set input"/>
       <connect from_op="Score Random Forest" from_port="performance" to_port="result 3"/>
+      <connect from_op="Fine today (AQI 200 or less)" from_port="example set output" to_op="Copy fine days" to_port="input"/>
+      <connect from_op="Copy fine days" from_port="output 1" to_op="Alarm: Office, rings at 50%" to_port="example set"/>
+      <connect from_op="Copy fine days" from_port="output 2" to_op="Alarm: School, rings at 25%" to_port="example set"/>
+      <connect from_op="Copy fine days" from_port="output 3" to_op="Alarm: Asthma, rings at 9%" to_port="example set"/>
+      <connect from_op="Copy fine days" from_port="output 4" to_op="8 cities never seen" to_port="example set input"/>
+      <connect from_op="8 cities never seen" from_port="example set output" to_op="Alarm: School in never-seen cities" to_port="example set"/>
+      <connect from_op="Level: Office, rings at 50%" from_port="output" to_op="Alarm: Office, rings at 50%" to_port="threshold"/>
+      <connect from_op="Alarm: Office, rings at 50%" from_port="example set" to_op="Score: Office, rings at 50%" to_port="labelled data"/>
+      <connect from_op="Score: Office, rings at 50%" from_port="performance" to_port="result 4"/>
+      <connect from_op="Level: School, rings at 25%" from_port="output" to_op="Alarm: School, rings at 25%" to_port="threshold"/>
+      <connect from_op="Alarm: School, rings at 25%" from_port="example set" to_op="Score: School, rings at 25%" to_port="labelled data"/>
+      <connect from_op="Score: School, rings at 25%" from_port="performance" to_port="result 5"/>
+      <connect from_op="Level: Asthma, rings at 9%" from_port="output" to_op="Alarm: Asthma, rings at 9%" to_port="threshold"/>
+      <connect from_op="Alarm: Asthma, rings at 9%" from_port="example set" to_op="Score: Asthma, rings at 9%" to_port="labelled data"/>
+      <connect from_op="Score: Asthma, rings at 9%" from_port="performance" to_port="result 6"/>
+      <connect from_op="Level: School in never-seen cities" from_port="output" to_op="Alarm: School in never-seen cities" to_port="threshold"/>
+      <connect from_op="Alarm: School in never-seen cities" from_port="example set" to_op="Score: School in never-seen cities" to_port="labelled data"/>
+      <connect from_op="Score: School in never-seen cities" from_port="performance" to_port="result 7"/>
       <portSpacing port="source_input 1" spacing="0"/>
       <portSpacing port="sink_result 1" spacing="0"/>
       <portSpacing port="sink_result 2" spacing="0"/>
       <portSpacing port="sink_result 3" spacing="0"/>
       <portSpacing port="sink_result 4" spacing="0"/>
+      <portSpacing port="sink_result 5" spacing="0"/>
+      <portSpacing port="sink_result 6" spacing="0"/>
+      <portSpacing port="sink_result 7" spacing="0"/>
+      <portSpacing port="sink_result 8" spacing="0"/>
     </process>
   </operator>
 </process>
